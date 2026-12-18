@@ -10,7 +10,7 @@ function setIsAiFeaturesEnabledUser(input: string) {
   Cookie.set('IsAiFeaturesEnabledUser', input, {expires: 365});
 }
 
-function downloadExportFile() {
+function downloadDataFile() {
   const gems = Cookie.get("gems")
   const dataObject = {gems}
   const jsonString = JSON.stringify(dataObject, null, 2)
@@ -28,7 +28,7 @@ function downloadExportFile() {
   URL.revokeObjectURL(url)
 }
 
-function importExportFile(file: File) {
+function importDataFile(file: File) {
   file.text().then((text) => {
     try {
       const data = JSON.parse(text)
@@ -91,7 +91,7 @@ export default function Settings() {
               const file = e.target.files?.[0];
 
               if (file) {
-                importExportFile(file);
+                importDataFile(file);
               }
 
               e.target.value = "";
@@ -107,7 +107,7 @@ export default function Settings() {
           {/* ? Export Data Button */}
           <button 
             className="cursor-pointer transition duration-300 border-3 rounded-xl hover:text-black hover:bg-red-500 hover:border-red-800"
-            onClick={downloadExportFile}  
+            onClick={downloadDataFile}  
           >
             <p className="font-bold p-2">Export Data</p>
           </button>
