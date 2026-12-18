@@ -16,9 +16,9 @@ export const Footer = () => {
   return (
     <main>
       <hr className='border-neutral-800'/> 
-      <div className='flex items-center justify-between px-15 sm:px-25 md:px-50 lg:px-75 xl:px-200 h-32'>
+      <div className='flex justify-center items-center p-10'>
         <div>
-          <p>{t("footerText")}</p>
+          <p className="pr-5">{t("footerText")}</p>
         </div>
         <div className='flex flex-row justify-center items-center gap-5'>
           <Link href="" onClick={wipPopup}><SiBluesky/></Link>
